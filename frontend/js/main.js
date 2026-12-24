@@ -60,7 +60,10 @@ function cancelarEdicaoCliente() {
 }
 
 async function removerCliente(id) {
-  if (!confirm(`Remover o cliente #${id}?`)) return;
+  const cliente = clientes.get().clientes.find((c) => c.id === id);
+  if (!confirm(`Remover ${cliente.nome}? Esta ação não pode ser desfeita.`)) {
+    return;
+  }
   aviso.limpar();
   try {
     await clienteService.remover(id);
