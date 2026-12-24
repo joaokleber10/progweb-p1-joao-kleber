@@ -1,4 +1,5 @@
 import { clienteModel } from "../models/clienteModel.js";
+import { agendamentoModel } from "../models/agendamentoModel.js";
 import { erro } from "../utils/erro.js";
 
 export const clienteService = {
@@ -25,12 +26,30 @@ export const clienteService = {
   },
 
   atualizar(id, dados = {}) {
+    // As mesmas regras do cadastro valem para o que veio na edição
+    for (const campo of ["nome", "email", "telefone"]) {
+      if (campo in dados && !dados[campo]) {
+        throw erro(400, `Campo "${campo}" não pode ficar vazio`);
+      }
+    }
+    // Quem já usa o email precisa ser o próprio cliente que está sendo editado
+    const donoDoEmail = dados.email && clienteModel.buscarPorEmail(dados.email);
+    if (donoDoEmail && donoDoEmail.id !== id) {
+      throw erro(409, "Já existe um cliente com este email");
+    }
     const atualizado = clienteModel.atualizar(id, dados);
     if (!atualizado) throw erro(404, "Cliente não encontrado");
     return atualizado;
   },
 
   remover(id) {
+    // Cliente com agendamentos não pode ser removido
+    if (agendamentoModel.listarPorCliente(id).length > 0) {
+      throw erro(
+        409,
+        "Cliente possui agendamentos. Remova os agendamentos primeiro.",
+      );
+    }
     const removido = clienteModel.remover(id);
     if (!removido) throw erro(404, "Cliente não encontrado");
   },

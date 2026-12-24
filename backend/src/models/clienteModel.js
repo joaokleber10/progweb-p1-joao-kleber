@@ -18,6 +18,10 @@ export const clienteModel = {
     return linha !== undefined;
   },
 
+  buscarPorEmail(email) {
+    return db.prepare("SELECT * FROM cliente WHERE email = ?").get(email) ?? null;
+  },
+
   inserir({ nome, email, telefone, idade }) {
     const r = db
       .prepare(
