@@ -5,12 +5,16 @@ import agendamentosRouter from "./routes/agendamentos.js";
 import { logger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
+// De onde o navegador pode chamar a API. No deploy, a variável CORS_ORIGIN
+// substitui esta lista (endereços separados por vírgula, sem espaço).
+const ORIGENS = process.env.CORS_ORIGIN?.split(",") ?? [
+  "http://localhost:5500",
+  "http://217.70.168.132:5500",
+  "http://localhost:5173", // Semana 8: o Vite (React)
+];
+
 const app = express();
-app.use(
-  cors({
-    origin: ["http://localhost:5500", "http://217.70.168.132:5500"],
-  }),
-);
+app.use(cors({ origin: ORIGENS }));
 
 // --- Middleware global (antes das rotas) ---
 app.use(express.json()); // lê o body JSON para req.body
