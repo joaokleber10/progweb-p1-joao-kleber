@@ -11,6 +11,7 @@ const el = {
   vazio: document.querySelector("#clientes-vazio"),
   sucesso: document.querySelector("#clientes-sucesso"),
   linhas: document.querySelector("#clientes-linhas"),
+  tituloLista: document.querySelector("#titulo-lista"),
 };
 
 // 83999990000 → (83) 99999-0000 | 8333334444 → (83) 3333-4444
@@ -86,6 +87,16 @@ export const clienteView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  // Depois de uma ação, o botão que tinha o foco some da tela.
+  // Sem isto, o foco do teclado volta para o início da página.
+  focarLista() {
+    el.tituloLista.focus();
+  },
+
+  focarForm() {
+    el.form.nome.focus();
   },
 
   // --- Eventos: a view avisa; quem decide o que fazer é o main.js ---

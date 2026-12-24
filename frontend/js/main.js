@@ -67,13 +67,17 @@ async function removerCliente(id) {
     aviso.sucesso("Cliente removido.");
     if (clientes.get().editandoId === id) cancelarEdicaoCliente();
     await carregarClientes();
+    clienteView.focarLista(); // a linha removida tinha o foco
   } catch (e) {
     aviso.erro(e.message);
   }
 }
 
 clienteView.aoEnviar(salvarCliente);
-clienteView.aoCancelar(cancelarEdicaoCliente);
+clienteView.aoCancelar(() => {
+  cancelarEdicaoCliente();
+  clienteView.focarForm(); // o botão Cancelar acabou de sumir
+});
 clienteView.aoRecarregar(carregarClientes);
 clienteView.aoClicarNaLista({ editar: editarCliente, remover: removerCliente });
 
